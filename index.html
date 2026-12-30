@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DDC Partner</title><meta name="apple-mobile-web-app-title" content="DDC Partner"><link rel="icon" href="ddc-192.png"><meta name="theme-color" content="#07101c">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="ddc-192.png">
+<style>
+:root{--ink:#07101c;--muted:#525c69;--bg:#f2f3f6;--brand:#c40505;--soft:#fdecec;--line:#e1e4e9}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:#fff;border-bottom:1px solid var(--line)}
+header strong{font-size:1.15rem;color:var(--brand)}
+header button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--muted);font:inherit;font-size:.875rem}
+main{max-width:480px;margin:auto;padding:20px 16px calc(104px + env(safe-area-inset-bottom))}
+h1{font-size:1.6rem;line-height:1.2}h2{font-size:1.2rem}p{color:var(--muted);overflow-wrap:anywhere}
+.hero{margin-bottom:20px}.bar{height:6px;margin-top:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--brand)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.name{display:grid;justify-items:start;gap:6px;min-width:0}.name b{font-size:1.15rem}
+.name small{padding:1px 9px;border:1.5px solid var(--ink);border-left:7px solid #2457a6;border-radius:5px;font-size:.875rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.time{padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--brand);font-weight:700;white-space:nowrap}
+.who b{display:block;color:var(--ink)}
+.links{display:flex;gap:8px;margin:12px 0}.links a{flex:1;display:grid;place-content:center;min-height:48px;border:1px solid var(--line);border-radius:12px;color:var(--brand);font-weight:600;text-decoration:none}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shot{position:relative;display:grid;place-content:center;justify-items:center;width:100%;aspect-ratio:4/3;overflow:hidden;border:1px dashed #e2a5a5;border-radius:12px;background:var(--bg);color:var(--brand);font:inherit}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shot span{position:absolute;inset:auto 0 0;padding:6px;font-size:.875rem;font-weight:600;text-align:center;color:var(--ink)}
+.shot img+span{background:#07101ccc;color:#fff}
+.btn,.wide,#login button,.card>button:not(.shot){display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+.card>button.wide{background:var(--soft);color:var(--brand)}.btn:disabled{opacity:.6}.busy .btn,.busy .shot{opacity:.5;pointer-events:none}
+input:not([type=file]){display:block;width:100%;margin-top:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+#find{margin:0 0 12px}#login{margin-top:20px}.step{margin-top:12px;font-size:.95rem}
+.error{margin-top:12px;padding:12px;border-radius:12px;background:#fdecea;color:#8a1c12;font-weight:600;overflow-wrap:anywhere}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+nav button{flex:1;max-width:160px;min-height:48px;border:0;border-radius:12px;background:none;color:var(--muted);font:inherit;font-weight:600}nav [aria-current]{background:var(--soft);color:var(--brand)}
+#msg{position:fixed;z-index:9;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));padding:14px;border-radius:12px;background:var(--ink);color:#fff;text-align:center}
+input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.damage{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.damage img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+[hidden]{display:none!important}
+
+body{font-size:17px}
+header{background:#07101c;border:0;border-bottom:3px solid var(--brand)}header strong{color:#fff}header button{color:#fff;border-color:#ffffff55}
+.hero{background:#07101c;color:#fff;border-radius:20px;padding:20px}.hero p{color:#c3cad6}
+.bar{height:10px;background:#ffffff2e}.bar i{background:#ff4747;transition:width .4s}
+.card{border-radius:20px;box-shadow:0 4px 16px #07101c0f}
+.name b{font-size:1.25rem}.time{font-size:1rem}
+.links a{min-height:54px;border-width:2px;color:var(--ink)}
+.shot{font-weight:700;border-width:2px}
+.btn,#login button{min-height:60px;font-size:1.1rem;box-shadow:0 6px 16px #c4050538}
+.step{font-weight:600;color:var(--ink)}
+#login{padding:28px 20px;border-top:6px solid var(--brand)}#login input{min-height:54px}
+#find{min-height:54px;border-radius:16px}
+nav button{min-height:56px;font-size:1rem}nav [aria-current]{background:var(--brand);color:#fff}
+.profile{text-align:center}.avatar{display:inline-grid;place-items:center;width:84px;height:84px;margin-bottom:12px;border-radius:50%;background:var(--brand);font-size:2.2rem;font-weight:800}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row b{text-align:right;overflow-wrap:anywhere}
+#out{display:none}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+summary{margin:0}summary::after{content:"▾";font-size:1.4rem;color:var(--brand)}details[open] summary::after{content:"▴"}summary .name{flex:1}
+.label{margin:0 4px 6px;font-weight:700}.next{border:2px solid var(--brand)}.next h2{font-size:2.6rem;line-height:1.1;letter-spacing:.02em}.meta{color:var(--ink);font-weight:600}
+.next .btn{min-height:110px;flex-direction:column;font-size:1.35rem}.next .btn svg{width:40px;height:40px}.next .steps{margin-top:12px}
+.later{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:64px;font:inherit;color:inherit;cursor:pointer}
+/* compact phone sizes; tap targets stay at 44px or more */
+body{font-size:15px}header{min-height:48px;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
+main{padding:10px 10px calc(76px + env(safe-area-inset-bottom))}h1{font-size:1.2rem}
+.hero{padding:12px 14px;margin-bottom:10px;border-radius:14px}.bar{height:6px;margin-top:8px}
+.card{padding:12px;margin-bottom:8px;border-radius:14px}.label{margin-bottom:4px;font-size:.9rem}
+.next h2{font-size:1.8rem}.links{margin:8px 0}.links a{min-height:44px}
+.next .btn{min-height:64px;flex-direction:row;font-size:1.05rem}.next .btn svg{width:26px;height:26px}
+.btn,.wide,#login button{min-height:48px;margin-top:8px;font-size:1rem}.step{margin-top:8px;font-size:.85rem}
+.next .steps{margin-top:8px}.shot{aspect-ratio:16/10}.later{min-height:48px}
+.avatar{width:60px;height:60px;font-size:1.6rem}.row{padding:8px 0}
+nav{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}nav button{min-height:46px;font-size:.9rem}
+#msg{bottom:calc(64px + env(safe-area-inset-bottom))}
+</style><style>
+.totals{display:flex;gap:8px}.totals span{flex:1;background:var(--soft);border-radius:12px;padding:10px;text-align:center}.totals b{display:block;font-size:1.6rem}
+.chart{display:flex;align-items:flex-end;gap:6px;margin-top:12px;text-align:center;font-size:.75rem}.chart span{flex:1}.chart i{display:block;background:var(--brand);border-radius:4px}.chart em{font-style:normal;font-weight:700;display:block}
+.alldone{text-align:center;padding:28px 12px}.alldone span{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#146c43;color:#fff;font-size:2rem}
+</style><style>
+.month{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.month button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:1.4rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{min-height:48px;padding:2px 0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.8rem}
+.cal b{display:block;min-height:1.3em;color:var(--brand);font-size:1rem}.cal .now{border:2px solid var(--brand)}
+.cal [aria-pressed=true]{background:var(--brand);color:#fff}.cal [aria-pressed=true] b{color:#fff}
+.dayjob{display:flex;justify-content:space-between;gap:10px}
+nav button{font-size:.82rem}
+</style><style>
+/* app-like: screen text cannot be selected; typing boxes still work */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.75rem}
+nav button::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+nav [data-tab=todo]{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%206h11M9%2012h11M9%2018h11M4%206h1M4%2012h1M4%2018h1%27/%3E%3C/svg%3E")}
+nav [data-tab=done]{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M8%2012l3%203%205-6%27/%3E%3C/svg%3E")}
+nav [data-tab=calendar]{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%274%27%20y%3D%275%27%20width%3D%2716%27%20height%3D%2715%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M4%2010h16M8%203v4M16%203v4%27/%3E%3C/svg%3E")}
+nav [data-tab=profile]{--i:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M4%2021c1-5%2015-5%2016%200%27/%3E%3C/svg%3E")}
+</style><style>.brand-logo{height:40px;width:auto;padding:3px 8px;background:#fff;border-radius:8px;margin-right:10px}header strong{margin-right:auto}</style><style>summary.dayjob{align-items:center}details[open] summary.dayjob{margin-bottom:8px}</style><style>header{display:none}main{padding-top:calc(10px + env(safe-area-inset-top))}#login::before{content:"";display:block;height:90px;margin-bottom:12px;background:#fff url(logo.png) center/contain no-repeat;border-radius:12px}</style></head><body>
+<header><img class="brand-logo" src="logo.png" alt=""><strong>Daily Drive Care</strong><button id="out" hidden>Log out</button></header>
+<main id="main"></main><div id="msg" role="status" hidden></div>
+<input id="cam" type="file" accept="image/*" capture="environment" hidden><script src="app.js"></script></body></html>
